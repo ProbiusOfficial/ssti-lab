@@ -1,0 +1,13 @@
+services:
+  ssti-lab:
+    build: .
+    image: ssti-lab:latest
+    ports:
+      - "${SSTI_LAB_PORT:-8081}:80"
+    environment:
+      RESET_TOKEN: ${RESET_TOKEN:-}
+      FLAG: ${FLAG:-}
+      DASFLAG: ${DASFLAG:-}
+      GZCTF_FLAG: ${GZCTF_FLAG:-}
+      STATIC_FLAG: ${STATIC_FLAG:-HelloCTF{ssti_lab}}
+      SSTI_MAX_OUTPUT_CHARS: ${SSTI_MAX_OUTPUT_CHARS:-262144}
