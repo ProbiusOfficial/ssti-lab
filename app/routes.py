@@ -40,7 +40,7 @@ def index():
 
 @bp.get("/api/engines")
 def api_engines():
-    titles = {"jinja": "Jinja2", "mako": "Mako"}
+    titles = {"jinja": "Jinja2", "mako": "Mako", "tornado": "Tornado"}
     data = [{"id": k, "title": titles.get(k, k.title())} for k in ENGINE_CHALLENGES]
     return jsonify({"engines": data})
 

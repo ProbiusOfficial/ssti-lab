@@ -250,6 +250,7 @@ function bindDrawer() {
 function drawerTitleForEngine(eng) {
   if (eng === "mako") return "Mako 常用片段";
   if (eng === "jinja") return "Jinja2 常用片段";
+  if (eng === "tornado") return "Tornado 常用片段";
   return `${eng} 常用片段`;
 }
 
